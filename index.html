@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile</title>
+  <script>
+    // Profile details
+    const profile = {
+      name: "Utkarsh Kumar",
+      role: "Software Engineer",
+      location: "Bangalore, India",
+      bio: "Full-stack engineer with 1+ year of experience building enterprise-grade applications, focused on React, TypeScript and AI-assisted workflows.",
+      skills: ["React", "TypeScript", "Node.js"],
+      github: "https://github.com/utkarshkumar26",
+      linkedin: "https://linkedin.com/in/utkarshtiwari04",
+      email: "utkarsh000994@gmail.com"
+    };
+
+    // Apply the theme before the first paint, even on file URLs.
+    const root = document.documentElement;
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    let preference;
+    try { preference = localStorage.getItem("profile-theme"); }
+    catch { /* Storage can be disabled for local files. */ }
+    function applyTheme() {
+      root.dataset.theme = preference || (systemDark.matches ? "dark" : "light");
+    }
+    applyTheme();
+    systemDark.addEventListener("change", applyTheme);
+    document.title = profile.name + " | " + profile.role;
+  </script>
+  <style>
+    /* Theme palette */
+    :root {
+      color-scheme: light;
+      --page: linear-gradient(125deg, #e8e4ff, #f2f3ff 48%, #dcf1ff);
+      --card: #fff;
+      --ink: #161932;
+      --body: #505971;
+      --accent: #5045cf;
+      --tint: #f3f3ff;
+      --line: #e4e5f1;
+      --outline: #c5c5f6;
+      --shadow: 0 28px 65px -22px #32348142, 0 5px 16px #3839850c;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: radial-gradient(ellipse at 18% 15%, #3730a34a, transparent 46%),
+              radial-gradient(ellipse at 87% 90%, #4338ca36, transparent 48%), #090e20;
+      --card: #151c34;
+      --ink: #f6f7ff;
+      --body: #c1c8df;
+      --accent: #b2afff;
+      --tint: #242b50;
+      --line: #303954;
+      --outline: #595f99;
+      --shadow: 0 30px 75px #0006, 0 0 75px #5344ff18;
+    }
+
+    /* Layout and identity */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 12px;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+    main {
+      position: relative;
+      width: min(100%, 460px);
+      min-width: 0;
+      padding: 48px clamp(16px, 8vw, 40px) 24px;
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
+      text-align: center;
+      overflow-wrap: anywhere;
+      animation: enter .45s ease-out;
+    }
+    #waves {
+      position: absolute;
+      inset: 0 0 auto;
+      width: 100%;
+      height: 175px;
+      color: var(--accent);
+      opacity: .19;
+      pointer-events: none;
+    }
+    #avatar {
+      position: relative;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      width: 106px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(140deg, #918aff, #5b52e8 52%, #3831aa);
+      color: white;
+      font-size: 38px;
+      font-weight: 650;
+      letter-spacing: -.04em;
+      box-shadow: 0 0 0 6px var(--card), 0 0 0 7px var(--outline), 0 12px 28px #4840b832;
+    }
+    h1 { margin: 24px 0 3px; font-size: clamp(26px, 7vw, 32px); letter-spacing: -.04em; line-height: 1.25; }
+    p { margin: 0; color: var(--body); }
+    #role { color: var(--accent); font-size: 18px; font-weight: 600; }
+    .location, li, button, a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .location { margin-top: 6px; font-size: 14px; gap: 5px; }
+    #bio { margin: 22px auto; line-height: 1.65; text-wrap: pretty; }
+    ul { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; padding: 0; margin: 0; }
+    li {
+      border-radius: 30px;
+      padding: 7px 13px;
+      background: var(--tint);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      gap: 6px;
+    }
+    svg { flex-shrink: 0; }
+    .symbols { display: none; }
+
+    /* Controls and feedback */
+    button, a {
+      min-height: 46px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform .18s, background-color .18s;
+    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    #theme {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      border-radius: 50%;
+      width: 46px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
+    nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 30px 0 20px; }
+    a { border: 1px solid var(--outline); min-height: 50px; }
+    #github { color: white; background: #554be0; border-color: transparent; }
+    footer { position: relative; border-top: 1px solid var(--line); padding-top: 12px; }
+    #copy { margin: auto; padding: 0 16px; font-size: 15px; }
+    #status:not(:empty) {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 100%;
+      background: var(--ink);
+      color: var(--card);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      user-select: text;
+    }
+    #status.error:not(:empty) {
+      position: static;
+      margin: 6px auto 0;
+      transform: none;
+    }
+    @media (hover: hover) {
+      button:hover, a:hover, #theme:hover { background: var(--tint); transform: translateY(-2px); }
+      #github:hover { background: #4338bf; }
+    }
+    @media (max-width: 410px) {
+      main { padding: 40px 16px 15px; }
+      #theme { top: 12px; right: 12px; }
+      #bio { font-size: 15px; margin: 18px auto; }
+      li { font-size: 13px; padding: 6px 9px; gap: 4px; }
+      ul { gap: 6px; }
+      nav { gap: 8px; margin: 24px 0 16px; font-size: 15px; }
+    }
+    @media (max-width: 350px) {
+      li { padding-inline: 6px; }
+      li svg { width: 14px; }
+      ul { gap: 4px; }
+    }
+    @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+    @media (prefers-reduced-motion: reduce) {
+      main, button, a { animation: none; transition: none; }
+      button:hover, a:hover, #theme:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Local skill icons -->
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="react" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2" fill="currentColor"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <ellipse cx="12" cy="12" rx="11" ry="4.3"/>
+        <ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(60 12 12)"/>
+        <ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(120 12 12)"/>
+      </g>
+    </symbol>
+    <symbol id="typescript" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/>
+      <text x="4" y="20" font-family="Arial,sans-serif" font-weight="bold" font-size="14" fill="var(--tint)">TS</text>
+    </symbol>
+    <symbol id="nodejs" viewBox="0 0 24 24">
+      <path d="M12 1 22 6.5v11L12 23 2 17.5v-11Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+      <text x="5" y="16" font-family="Arial,sans-serif" font-weight="bold" font-size="10" fill="currentColor">JS</text>
+    </symbol>
+  </svg>
+  <main>
+    <svg id="waves" viewBox="0 0 460 175" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true"></svg>
+    <button id="theme" aria-label="Dark mode" title="Toggle dark mode">
+      <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true">
+        <path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      </svg>
+    </button>
+    <div id="avatar" aria-hidden="true"></div>
+    <h1 id="name"></h1>
+    <p id="role"></p>
+    <p class="location">
+      <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>
+      </svg>
+      <span id="location"></span>
+    </p>
+    <p id="bio"></p>
+    <ul id="skills" aria-label="Skills"></ul>
+    <nav aria-label="Social profiles">
+      <a id="github" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.4 4.8 18.4 5 18.4 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+        </svg>GitHub
+      </a>
+      <a id="linkedin" target="_blank" rel="noopener noreferrer">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2Q0 0 2 0Zm3.5 3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 1 0 0-4.2ZM4 9v11h3.4V9Zm5.6 0v11H13v-5.6c0-3.4 4-3.5 4 0V20h3.4v-6.6c0-5.6-5.6-5.5-7.4-3V9Z"/>
+        </svg>LinkedIn
+      </a>
+    </nav>
+    <footer>
+      <button id="copy">
+        <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+        </svg>Copy email
+      </button>
+      <div id="status" role="status"></div>
+    </footer>
+  </main>
+  <script>
+    // Populate the card
+    const byId = id => document.getElementById(id);
+    for (const key of ["name", "role", "location", "bio"]) {
+      byId(key).textContent = profile[key];
+    }
+    byId("avatar").textContent = profile.name.split(" ").map(word => word[0]).join("");
+    byId("github").href = profile.github;
+    byId("linkedin").href = profile.linkedin;
+    byId("copy").title = profile.email;
+    for (const skill of profile.skills) {
+      const item = document.createElement("li");
+      const icon = skill.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (byId(icon)?.localName === "symbol") {
+        item.innerHTML = `<svg width="17" height="17" aria-hidden="true"><use href="#${icon}"/></svg>`;
+      }
+      item.append(skill);
+      byId("skills").append(item);
+    }
+
+    // Decorative linework
+    for (let i = 0; i < 14; i++) {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      line.setAttribute("d", `M0 ${59+i*5} C85 ${45+i*8} 115 ${180-i*5} 230 103 S365 ${36+i*9} 460 ${116+i*3}`);
+      byId("waves").append(line);
+    }
+
+    // Theme controls
+    const toggle = byId("theme");
+    function syncToggle() {
+      toggle.setAttribute("aria-pressed", root.dataset.theme === "dark");
+    }
+    syncToggle();
+    systemDark.addEventListener("change", syncToggle);
+    toggle.onclick = () => {
+      preference = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      syncToggle();
+      try { localStorage.setItem("profile-theme", preference); }
+      catch { /* Keep the choice for this page session. */ }
+    };
+
+    // Clipboard and local-file fallback
+    function copyWithSelection() {
+      const field = document.createElement("textarea");
+      field.value = profile.email;
+      field.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.append(field);
+      try {
+        field.focus();
+        field.select();
+        return document.execCommand("copy");
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+        byId("copy").focus({ preventScroll: true });
+      }
+    }
+
+    let timer;
+    byId("copy").onclick = async () => {
+      let copied;
+      try {
+        await navigator.clipboard.writeText(profile.email);
+        copied = true;
+      } catch {
+        copied = copyWithSelection();
+      }
+      clearTimeout(timer);
+      const message = byId("status");
+      message.classList.toggle("error", !copied);
+      message.textContent = copied ? "Email copied!" : "Copy failed. Select this address manually: " + profile.email;
+      if (copied) timer = setTimeout(() => message.textContent = "", 2200);
+    };
+  </script>
+</body>
+</html>
+
